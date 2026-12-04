@@ -1,9 +1,12 @@
 @prefix : <file:///ERROR/EMPTY/PREFIX/BANNED/> .
 @prefix CHEBI: <http://purl.obolibrary.org/obo/CHEBI_> .
+@prefix femrep: <http://uri.interlex.org/tgbugs/uris/readable/sparc-nlp/femrep/> .
+@prefix femrep.cmpsr: <http://uri.interlex.org/composer/uris/set/femrep/> .
 @prefix gastint: <http://uri.interlex.org/composer/uris/set/gastint/> .
 @prefix ILX: <http://uri.interlex.org/base/ilx_> .
 @prefix ilxcr: <http://uri.interlex.org/composer/uris/readable/> .
 @prefix ilxtr: <http://uri.interlex.org/tgbugs/uris/readable/> .
+@prefix kidney.cmpsr: <http://uri.interlex.org/composer/uris/set/kidney/> .
 @prefix NCBITaxon: <http://purl.obolibrary.org/obo/NCBITaxon_> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix pain1: <http://uri.interlex.org/composer/uris/set/pain1/> .
@@ -15,6 +18,7 @@
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix SAO: <http://uri.neuinfo.org/nif/nifstd/sao> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix UBERON: <http://purl.obolibrary.org/obo/UBERON_> .
 
@@ -22,9 +26,70 @@
     owl:imports <https://raw.githubusercontent.com/SciCrunch/NIF-Ontology/neurons/ttl/phenotype-core.ttl>,
         <https://raw.githubusercontent.com/SciCrunch/NIF-Ontology/neurons/ttl/phenotype-indicators.ttl>,
         <https://raw.githubusercontent.com/SciCrunch/NIF-Ontology/neurons/ttl/phenotypes.ttl> ;
-    prov:wasGeneratedBy <https://github.com/tgbugs/pyontutils/blob/ed9677e9ec180351ad4870bb838a1bcc59302ddb/neurondm/neurondm/core.py#L1933> .
+    prov:wasGeneratedBy <https://github.com/tgbugs/pyontutils/blob/5e0fa83fbe4f743b8434105ce04d19b2e587d99c/neurondm/neurondm/core.py#L1933> .
 
 ### Classes
+
+femrep.cmpsr:108 a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf (
+                    ilxtr:NeuronSparcNlp
+                    [ a owl:Restriction ;
+                        owl:onProperty ilxtr:hasAxonLocatedIn ;
+                        owl:someValuesFrom [ a owl:Restriction ;
+                                owl:onProperty partOf: ;
+                                owl:someValuesFrom UBERON:0018680 ] ]
+                    [ a owl:Restriction ;
+                        owl:onProperty ilxtr:hasAxonPresynapticElementIn ;
+                        owl:someValuesFrom [ a owl:Restriction ;
+                                owl:onProperty partOf: ;
+                                owl:someValuesFrom ILX:0794764 ] ]
+                    [ a owl:Restriction ;
+                        owl:onProperty ilxtr:hasBiologicalSex ;
+                        owl:someValuesFrom PATO:0000383 ]
+                    [ a owl:Restriction ;
+                        owl:onProperty ilxtr:hasForwardConnectionPhenotype ;
+                        owl:someValuesFrom femrep:38 ]
+                    [ a owl:Restriction ;
+                        owl:onProperty ilxtr:hasSomaLocatedIn ;
+                        owl:someValuesFrom [ a owl:Restriction ;
+                                owl:onProperty partOf: ;
+                                owl:someValuesFrom UBERON:0006465 ] ]
+                    [ a owl:Restriction ;
+                        owl:onProperty ilxtr:hasSomaLocatedIn ;
+                        owl:someValuesFrom [ a owl:Restriction ;
+                                owl:onProperty partOf: ;
+                                owl:someValuesFrom UBERON:0006466 ] ] ) ] ;
+    rdfs:label "neuron type femrep 108" ;
+    skos:prefLabel "T9-T10 spinal cord to suprarenal ganglion via greater splanchnic nerve" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty ilxtr:hasAnatomicalSystemPhenotype ;
+            owl:someValuesFrom ilxtr:neuron-phenotype-sym-pre ],
+        [ a owl:Restriction ;
+            owl:onProperty ilxtr:hasCircuitRolePhenotype ;
+            owl:someValuesFrom ilxtr:ProjectionPhenotype ],
+        [ a owl:Restriction ;
+            owl:onProperty ilxtr:hasInstanceInTaxon ;
+            owl:someValuesFrom NCBITaxon:10116 ] ;
+    ilxcr:hasComposerURI <https://composer.scicrunch.io/statement/584> ;
+    ilxtr:genLabel "female T10 segment of thoracic spinal cord T9 segment of thoracic spinal cord (with-axon-in greater splanchnic nerve) (with-axon-presynaptic-element-in suprarenal ganglion) (projecting-onto neuron type femrep 38) (implies Rattus norvegicus Sympathetic Pre-Ganglionic projection) neuron (sprcnlp)" ;
+    ilxtr:literatureCitation <https://doi.org/10.1016/0304-3940(88)90354-0>,
+        <https://doi.org/10.1016/S0165-1838(00)00071-0>,
+        <https://doi.org/10.1159/000054372>,
+        <https://doi.org/10.1186/s13048-017-0311-x>,
+        <https://uilx.org/tgbugs/u/r/isbn-13/978-1608312948> ;
+    ilxtr:neuronPartialOrder (
+            "blank"
+            (
+                UBERON:0006465
+                (
+                    UBERON:0018680
+                    (
+                        ILX:0794764 ) ) )
+            (
+                UBERON:0006466
+                (
+                    UBERON:0018680 ) ) ) .
 
 gastint:2 a owl:Class ;
     owl:equivalentClass [ a owl:Class ;
@@ -594,7 +659,7 @@ gastint:9 a owl:Class ;
                                 owl:onProperty partOf: ;
                                 owl:someValuesFrom UBERON:0002870 ] ] ) ] ;
     rdfs:label "neuron type gastint 9" ;
-    skos:prefLabel "dorsal motor nucleus of the vagus or nucleus ambiguous to intramural ganglion of the myenteric plexus via vagus nerve via esophageal plexus via abdominal vagal trunk" ;
+    skos:prefLabel "dorsal motor nucleus of the vagus or nucleus ambiguus to intramural ganglion of the myenteric plexus via vagus nerve via esophageal plexus via abdominal vagal trunk" ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:onProperty ilxtr:hasAnatomicalSystemPhenotype ;
             owl:someValuesFrom ilxtr:neuron-phenotype-para-pre ],
@@ -1053,10 +1118,13 @@ gastint:20 a owl:Class ;
             (
                 UBERON:0015716 ) ) .
 
-<http://uri.interlex.org/composer/uris/set/kidney/158> a owl:Class ;
+ilxtr:NeuronComposer a owl:Class ;
+    rdfs:subClassOf ilxtr:NeuronEBM .
+
+kidney.cmpsr:158 a owl:Class ;
     owl:equivalentClass [ a owl:Class ;
             owl:intersectionOf (
-                    ilxtr:NeuronComposer
+                    ilxtr:NeuronSparcNlp
                     [ a owl:Restriction ;
                         owl:onProperty ilxtr:hasAxonLeadingToSensorySubcellularElementIn ;
                         owl:someValuesFrom [ a owl:Restriction ;
@@ -1160,7 +1228,7 @@ gastint:20 a owl:Class ;
             owl:onProperty ilxtr:hasInstanceInTaxon ;
             owl:someValuesFrom NCBITaxon:9606 ] ;
     ilxcr:hasComposerURI <https://composer.scicrunch.io/statement/582> ;
-    ilxtr:genLabel "eleventh thoracic dorsal root ganglion first lumbar dorsal root ganglion tenth thoracic dorsal root ganglion twelfth thoracic dorsal root ganglion (with-axons-in Posterior root of eleventh thoracic nerve Posterior root of first lumbar nerve Posterior root of tenth thoracic nerve Posterior root of twelfth thoracic nerve) (with-axon-leading-to-sensory-subcellular-element-in least splanchnic nerve lesser splanchnic nerve) (with-axon-presynaptic-element-in dorsal grey horn of L1 dorsal grey horn of T10 dorsal grey horn of T11 dorsal grey horn of T12) (with-axon-sensory-subcellular-element-in kidney renal artery upper ureter) +CHEBI:80308 +CHEBI:80338 (implies Homo sapiens projection sensory) neuron" ;
+    ilxtr:genLabel "eleventh thoracic dorsal root ganglion first lumbar dorsal root ganglion tenth thoracic dorsal root ganglion twelfth thoracic dorsal root ganglion (with-axons-in Posterior root of eleventh thoracic nerve Posterior root of first lumbar nerve Posterior root of tenth thoracic nerve Posterior root of twelfth thoracic nerve) (with-axon-leading-to-sensory-subcellular-element-in least splanchnic nerve lesser splanchnic nerve) (with-axon-presynaptic-element-in dorsal grey horn of L1 dorsal grey horn of T10 dorsal grey horn of T11 dorsal grey horn of T12) (with-axon-sensory-subcellular-element-in kidney renal artery upper ureter) +CHEBI:80308 +CHEBI:80338 (implies Homo sapiens projection sensory) neuron (sprcnlp)" ;
     ilxtr:literatureCitation <https://doi.org/10.1016/j.aanat.2015.11.004>,
         <https://doi.org/10.1101/2023.11.15.567276>,
         <https://uilx.org/tgbugs/u/r/isbn-13/978-0323680424> ;
@@ -1267,10 +1335,10 @@ gastint:20 a owl:Class ;
                 (
                     UBERON:0018681 ) ) ) .
 
-<http://uri.interlex.org/composer/uris/set/kidney/159> a owl:Class ;
+kidney.cmpsr:159 a owl:Class ;
     owl:equivalentClass [ a owl:Class ;
             owl:intersectionOf (
-                    ilxtr:NeuronComposer
+                    ilxtr:NeuronSparcNlp
                     [ a owl:Restriction ;
                         owl:onProperty ilxtr:hasAxonLeadingToSensorySubcellularElementIn ;
                         owl:someValuesFrom [ a owl:Restriction ;
@@ -1371,7 +1439,7 @@ gastint:20 a owl:Class ;
             owl:onProperty ilxtr:hasInstanceInTaxon ;
             owl:someValuesFrom NCBITaxon:9606 ] ;
     ilxcr:hasComposerURI <https://composer.scicrunch.io/statement/583> ;
-    ilxtr:genLabel "eleventh thoracic dorsal root ganglion first lumbar dorsal root ganglion tenth thoracic dorsal root ganglion twelfth thoracic dorsal root ganglion (with-axons-in Posterior root of eleventh thoracic nerve Posterior root of first lumbar nerve Posterior root of tenth thoracic nerve Posterior root of twelfth thoracic nerve) (with-axon-leading-to-sensory-subcellular-element-in least splanchnic nerve lesser splanchnic nerve) (with-axon-presynaptic-element-in dorsal grey horn of L1 dorsal grey horn of T10 dorsal grey horn of T11 dorsal grey horn of T12) (with-axon-sensory-subcellular-element-in kidney renal artery upper ureter) +piezo-type mechanosensitive ion channel component 2 (implies Homo sapiens projection sensory) neuron" ;
+    ilxtr:genLabel "eleventh thoracic dorsal root ganglion first lumbar dorsal root ganglion tenth thoracic dorsal root ganglion twelfth thoracic dorsal root ganglion (with-axons-in Posterior root of eleventh thoracic nerve Posterior root of first lumbar nerve Posterior root of tenth thoracic nerve Posterior root of twelfth thoracic nerve) (with-axon-leading-to-sensory-subcellular-element-in least splanchnic nerve lesser splanchnic nerve) (with-axon-presynaptic-element-in dorsal grey horn of L1 dorsal grey horn of T10 dorsal grey horn of T11 dorsal grey horn of T12) (with-axon-sensory-subcellular-element-in kidney renal artery upper ureter) +piezo-type mechanosensitive ion channel component 2 (implies Homo sapiens projection sensory) neuron (sprcnlp)" ;
     ilxtr:literatureCitation <https://doi.org/10.1016/j.aanat.2015.11.004>,
         <https://doi.org/10.1101/2023.11.15.567276>,
         <https://uilx.org/tgbugs/u/r/isbn-13/978-0323680424> ;
@@ -1477,9 +1545,6 @@ gastint:20 a owl:Class ;
                     UBERON:0001964 )
                 (
                     UBERON:0018681 ) ) ) .
-
-ilxtr:NeuronComposer a owl:Class ;
-    rdfs:subClassOf ilxtr:NeuronEBM .
 
 pain1:1 a owl:Class ;
     owl:equivalentClass [ a owl:Class ;
@@ -2188,9 +2253,24 @@ pain1:10 a owl:Class ;
                         owl:onProperty ilxtr:hasAxonPresynapticElementIn ;
                         owl:someValuesFrom [ a owl:Restriction ;
                                 owl:onProperty partOf: ;
-                                owl:someValuesFrom UBERON:0002945 ] ] ) ] ;
+                                owl:someValuesFrom UBERON:0002945 ] ]
+                    [ a owl:Restriction ;
+                        owl:onProperty ilxtr:hasSomaLocatedIn ;
+                        owl:someValuesFrom [ a owl:Restriction ;
+                                owl:onProperty partOf: ;
+                                owl:someValuesFrom UBERON:0002181 ] ]
+                    [ a owl:Restriction ;
+                        owl:onProperty ilxtr:hasSomaLocatedIn ;
+                        owl:someValuesFrom [ a owl:Restriction ;
+                                owl:onProperty partOf: ;
+                                owl:someValuesFrom UBERON:0006118 ] ]
+                    [ a owl:Restriction ;
+                        owl:onProperty ilxtr:hasSomaLocatedIn ;
+                        owl:someValuesFrom [ a owl:Restriction ;
+                                owl:onProperty partOf: ;
+                                owl:someValuesFrom UBERON:0016576 ] ] ) ] ;
     rdfs:label "neuron type pain1 10" ;
-    skos:prefLabel "rexed laminae I-II or rexed lamina V of the dorsal grey horn to ventral posteromedial (VPM) nucleus of the thalamus via anterior white commissure via spinothalamic tract" ;
+    skos:prefLabel "rexed laminae I or substantia gelatinosa or rexed lamina V of the dorsal grey horn to ventral posteromedial (VPM) nucleus of the thalamus via anterior white commissure via spinothalamic tract" ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:onProperty ilxtr:hasCircuitRolePhenotype ;
             owl:someValuesFrom ilxtr:ProjectionPhenotype ],
@@ -2202,18 +2282,30 @@ pain1:10 a owl:Class ;
             owl:someValuesFrom ILX:0796530 ] ;
     ilxcr:hasComposerURI <https://composer.scicrunch.io/statement/568> ;
     ilxtr:curatorNote "Ilias asks if this population should have the laminae specified for the dorsal horn of spinal cord - that isn't currently modeled here) should it?" ;
-    ilxtr:genLabel "(with-axons-in spinal cord ventral commissure spinothalamic tract) (with-axon-presynaptic-element-in VPM) (implies nociceptive projection sensory) neuron" ;
+    ilxtr:genLabel "lamina I of gray matter of spinal cord lamina V of gray matter of spinal cord substantia gelatinosa (with-axons-in spinal cord ventral commissure spinothalamic tract) (with-axon-presynaptic-element-in VPM) (implies nociceptive projection sensory) neuron" ;
     ilxtr:literatureCitation <https://doi.org/10.1016/j.cell.2011.11.027>,
         <https://doi.org/10.1016/j.neuron.2013.07.051>,
         <https://doi.org/10.1016/j.tins.2012.03.006>,
         <https://doi.org/10.1038/nn.3881>,
         <https://doi.org/10.3390/ijms19082164> ;
     ilxtr:neuronPartialOrder (
-            UBERON:0004170
+            "blank"
             (
-                UBERON:0007703
+                UBERON:0002181
                 (
-                    UBERON:0002945 ) ) ) .
+                    UBERON:0004170
+                    (
+                        UBERON:0007703
+                        (
+                            UBERON:0002945 ) ) ) )
+            (
+                UBERON:0006118
+                (
+                    UBERON:0004170 ) )
+            (
+                UBERON:0016576
+                (
+                    UBERON:0004170 ) ) ) .
 
 pain1:11 a owl:Class ;
     owl:equivalentClass [ a owl:Class ;
@@ -2402,7 +2494,7 @@ pain2:1 a owl:Class ;
                                 owl:someValuesFrom UBERON:0003718 ] ]
                     [ a owl:Restriction ;
                         owl:onProperty ilxtr:hasForwardConnectionPhenotype ;
-                        owl:someValuesFrom ILX:0110941 ]
+                        owl:someValuesFrom SAO:1154704263 ]
                     [ a owl:Restriction ;
                         owl:onProperty ilxtr:hasSomaLocatedIn ;
                         owl:someValuesFrom [ a owl:Restriction ;
@@ -2418,10 +2510,12 @@ pain2:1 a owl:Class ;
             owl:someValuesFrom ilxtr:SensoryPhenotype ],
         [ a owl:Restriction ;
             owl:onProperty ilxtr:isMemberOfCircuit ;
-            owl:someValuesFrom ILX:0796531 ] ;
+            owl:someValuesFrom ILX:0796532 ] ;
     ilxcr:hasComposerURI <https://composer.scicrunch.io/statement/572> ;
-    ilxtr:curatorNote "Source of information: Figure 1 of https://doi.org/10.1016/j.tins.2012.03.006" ;
-    ilxtr:genLabel "dorsal root ganglion (with-axon-in dorsal root of spinal cord) (with-axon-leading-to-sensory-subcellular-element-in spinal nerve) (with-axon-presynaptic-element-in lamina IX of gray matter of spinal cord lamina VIII of gray matter of spinal cord) (with-axon-sensory-subcellular-element-in muscle spindle) Group Ia afferent type Aα (alpha) nerve fiber (projecting-onto Spinal cord ventral horn motor neuron alpha) (implies proprioceptive projection sensory) neuron" ;
+    ilxtr:curatorNote """Source of information: Figure 1 of https://doi.org/10.1016/j.tins.2012.03.006
+---
+Because the "Intermediate spinal cord Interneuron" is an Interlex anatomical term, not a sckan population, the only way it can be modeled in Composer is to set it as Additional Details, hasForwardConnection. For some reason, this "type" of forward connection does not display the term's label.""" ;
+    ilxtr:genLabel "dorsal root ganglion (with-axon-in dorsal root of spinal cord) (with-axon-leading-to-sensory-subcellular-element-in spinal nerve) (with-axon-presynaptic-element-in lamina IX of gray matter of spinal cord lamina VIII of gray matter of spinal cord) (with-axon-sensory-subcellular-element-in muscle spindle) Group Ia afferent type Aα (alpha) nerve fiber (projecting-onto Alpha Motor Neuron) (implies proprioceptive projection sensory) neuron" ;
     ilxtr:literatureCitation <https://doi.org/10.1016/j.tins.2012.03.006> ;
     ilxtr:neuronPartialOrder (
             UBERON:0000044
@@ -2484,9 +2578,11 @@ pain2:2 a owl:Class ;
             owl:someValuesFrom ilxtr:SensoryPhenotype ],
         [ a owl:Restriction ;
             owl:onProperty ilxtr:isMemberOfCircuit ;
-            owl:someValuesFrom ILX:0796531 ] ;
+            owl:someValuesFrom ILX:0796532 ] ;
     ilxcr:hasComposerURI <https://composer.scicrunch.io/statement/573> ;
-    ilxtr:curatorNote "Source of information: Figure 1 of https://doi.org/10.1016/j.tins.2012.03.006" ;
+    ilxtr:curatorNote """Source of information: Figure 1 of https://doi.org/10.1016/j.tins.2012.03.006
+--
+Because the "Intermediate spinal cord Interneuron" is an Interlex anatomical term, not a sckan population, the only way it can be modeled in Composer is to set it as Additional Details, hasForwardConnection. For some reason, this "type" of forward connection does not display the term's label.""" ;
     ilxtr:genLabel "dorsal root ganglion (with-axon-in dorsal root of spinal cord) (with-axon-leading-to-sensory-subcellular-element-in spinal nerve) (with-axon-presynaptic-element-in lamina VII of gray matter of spinal cord) (with-axon-sensory-subcellular-element-in golgi tendon organ) Group Ib afferent type Aα (alpha) nerve fiber (projecting-onto Intermediate spinal cord interneuron) (implies proprioceptive projection sensory) neuron" ;
     ilxtr:literatureCitation <https://doi.org/10.1016/j.tins.2012.03.006> ;
     ilxtr:neuronPartialOrder (
@@ -2553,7 +2649,7 @@ pain2:3 a owl:Class ;
             owl:someValuesFrom ilxtr:SensoryPhenotype ],
         [ a owl:Restriction ;
             owl:onProperty ilxtr:isMemberOfCircuit ;
-            owl:someValuesFrom ILX:0796531 ] ;
+            owl:someValuesFrom ILX:0796532 ] ;
     ilxcr:hasComposerURI <https://composer.scicrunch.io/statement/574> ;
     ilxtr:curatorNote "Source of information: Figure 1 of https://doi.org/10.1016/j.tins.2012.03.006" ;
     ilxtr:genLabel "dorsal root ganglion (with-axon-in dorsal root of spinal cord) (with-axon-leading-to-sensory-subcellular-element-in spinal nerve) (with-axon-presynaptic-element-in lamina IX of gray matter of spinal cord lamina VII of gray matter of spinal cord) (with-axon-sensory-subcellular-element-in muscle spindle) Group II afferent type Aα (alpha) nerve fiber (projecting-onto Intermediate spinal cord interneuron) (implies proprioceptive projection sensory) neuron" ;
@@ -3045,62 +3141,62 @@ portal:2 a owl:Class ;
                         owl:onProperty ilxtr:hasAxonLeadingToSensorySubcellularElementIn ;
                         owl:someValuesFrom [ a owl:Restriction ;
                                 owl:onProperty partOf: ;
-                                owl:someValuesFrom ILX:0796950 ] ]
+                                owl:someValuesFrom UBERON:0018680 ] ]
                     [ a owl:Restriction ;
                         owl:onProperty ilxtr:hasAxonLeadingToSensorySubcellularElementIn ;
                         owl:someValuesFrom [ a owl:Restriction ;
                                 owl:onProperty partOf: ;
-                                owl:someValuesFrom ILX:0796952 ] ]
+                                owl:someValuesFrom UBERON:0018681 ] ]
                     [ a owl:Restriction ;
                         owl:onProperty ilxtr:hasAxonLocatedIn ;
                         owl:someValuesFrom [ a owl:Restriction ;
                                 owl:onProperty partOf: ;
-                                owl:someValuesFrom ILX:0784588 ] ]
+                                owl:someValuesFrom ILX:0784605 ] ]
                     [ a owl:Restriction ;
                         owl:onProperty ilxtr:hasAxonLocatedIn ;
                         owl:someValuesFrom [ a owl:Restriction ;
                                 owl:onProperty partOf: ;
-                                owl:someValuesFrom ILX:0784992 ] ]
+                                owl:someValuesFrom ILX:0789741 ] ]
                     [ a owl:Restriction ;
                         owl:onProperty ilxtr:hasAxonLocatedIn ;
                         owl:someValuesFrom [ a owl:Restriction ;
                                 owl:onProperty partOf: ;
-                                owl:someValuesFrom ILX:0785488 ] ]
+                                owl:someValuesFrom ILX:0789892 ] ]
                     [ a owl:Restriction ;
                         owl:onProperty ilxtr:hasAxonLocatedIn ;
                         owl:someValuesFrom [ a owl:Restriction ;
                                 owl:onProperty partOf: ;
-                                owl:someValuesFrom ILX:0788023 ] ]
+                                owl:someValuesFrom ILX:0790338 ] ]
                     [ a owl:Restriction ;
                         owl:onProperty ilxtr:hasAxonLocatedIn ;
                         owl:someValuesFrom [ a owl:Restriction ;
                                 owl:onProperty partOf: ;
-                                owl:someValuesFrom ILX:0789839 ] ]
+                                owl:someValuesFrom ILX:0792624 ] ]
                     [ a owl:Restriction ;
                         owl:onProperty ilxtr:hasAxonPresynapticElementIn ;
                         owl:someValuesFrom [ a owl:Restriction ;
                                 owl:onProperty partOf: ;
-                                owl:someValuesFrom ILX:0795032 ] ]
+                                owl:someValuesFrom ILX:0795023 ] ]
                     [ a owl:Restriction ;
                         owl:onProperty ilxtr:hasAxonPresynapticElementIn ;
                         owl:someValuesFrom [ a owl:Restriction ;
                                 owl:onProperty partOf: ;
-                                owl:someValuesFrom ILX:0795033 ] ]
+                                owl:someValuesFrom ILX:0795024 ] ]
                     [ a owl:Restriction ;
                         owl:onProperty ilxtr:hasAxonPresynapticElementIn ;
                         owl:someValuesFrom [ a owl:Restriction ;
                                 owl:onProperty partOf: ;
-                                owl:someValuesFrom ILX:0795034 ] ]
+                                owl:someValuesFrom ILX:0795025 ] ]
                     [ a owl:Restriction ;
                         owl:onProperty ilxtr:hasAxonPresynapticElementIn ;
                         owl:someValuesFrom [ a owl:Restriction ;
                                 owl:onProperty partOf: ;
-                                owl:someValuesFrom ILX:0795035 ] ]
+                                owl:someValuesFrom ILX:0795026 ] ]
                     [ a owl:Restriction ;
                         owl:onProperty ilxtr:hasAxonPresynapticElementIn ;
                         owl:someValuesFrom [ a owl:Restriction ;
                                 owl:onProperty partOf: ;
-                                owl:someValuesFrom ILX:0796498 ] ]
+                                owl:someValuesFrom ILX:0795027 ] ]
                     [ a owl:Restriction ;
                         owl:onProperty ilxtr:hasAxonSensorySubcellularElementIn ;
                         owl:someValuesFrom [ a owl:Restriction ;
@@ -3135,32 +3231,29 @@ portal:2 a owl:Class ;
                         owl:onProperty ilxtr:hasSomaLocatedIn ;
                         owl:someValuesFrom [ a owl:Restriction ;
                                 owl:onProperty partOf: ;
-                                owl:someValuesFrom ILX:0785729 ] ]
+                                owl:someValuesFrom UBERON:0002850 ] ]
                     [ a owl:Restriction ;
                         owl:onProperty ilxtr:hasSomaLocatedIn ;
                         owl:someValuesFrom [ a owl:Restriction ;
                                 owl:onProperty partOf: ;
-                                owl:someValuesFrom ILX:0785878 ] ]
+                                owl:someValuesFrom UBERON:0002851 ] ]
                     [ a owl:Restriction ;
                         owl:onProperty ilxtr:hasSomaLocatedIn ;
                         owl:someValuesFrom [ a owl:Restriction ;
                                 owl:onProperty partOf: ;
-                                owl:someValuesFrom ILX:0790494 ] ]
+                                owl:someValuesFrom UBERON:0002852 ] ]
                     [ a owl:Restriction ;
                         owl:onProperty ilxtr:hasSomaLocatedIn ;
                         owl:someValuesFrom [ a owl:Restriction ;
                                 owl:onProperty partOf: ;
-                                owl:someValuesFrom ILX:0792057 ] ]
+                                owl:someValuesFrom UBERON:0002853 ] ]
                     [ a owl:Restriction ;
                         owl:onProperty ilxtr:hasSomaLocatedIn ;
                         owl:someValuesFrom [ a owl:Restriction ;
                                 owl:onProperty partOf: ;
-                                owl:someValuesFrom ILX:0792508 ] ]
-                    [ a owl:Restriction ;
-                        owl:onProperty ilxtr:hasSomaPhenotype ;
-                        owl:someValuesFrom PATO:0000366 ] ) ] ;
+                                owl:someValuesFrom UBERON:0002854 ] ] ) ] ;
     rdfs:label "neuron type portal 2" ;
-    skos:prefLabel "left T7-T11 dorsal root ganglion with axon sensory terminal in fundus or corpus or antrum of the stomach (myenteric ganglia, longitudinal and circular muscular layers, blood vessels) via left greater splanchnic nerve or left lesser splanchnic nerve with axon terminal in the grey horn of left T7-T11 spinal cord via left T7-T11 dorsal roots of spinal cord" ;
+    skos:prefLabel "T7-T11 dorsal root ganglion with axon sensory terminal in fundus or corpus or antrum of the stomach (myenteric ganglia, longitudinal and circular muscular layers, blood vessels) via greater splanchnic nerve or lesser splanchnic nerve with axon terminal in the grey horn of T7-T11 spinal cord via T7-T11 dorsal roots of spinal cord" ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:onProperty ilxtr:hasCircuitRolePhenotype ;
             owl:someValuesFrom ilxtr:ProjectionPhenotype ],
@@ -3173,75 +3266,75 @@ portal:2 a owl:Class ;
     ilxcr:hasComposerURI <https://composer.scicrunch.io/statement/525> ;
     ilxtr:curatorNote "We spoke directly with the corresponding author of the study used as the source Dr. Zixi Cheng to confirm the distillation of knowledge. He mentioned there is a spatial distribution of DRG labeled cells and that in the paper they mention the epicenter." ;
     ilxtr:expertConsultant <https://orcid.org/0000-0002-7941-8527> ;
-    ilxtr:genLabel "Left eighth thoracic spinal ganglion Left eleventh thoracic spinal ganglion Left ninth thoracic spinal ganglion Left seventh thoracic spinal ganglion Left tenth thoracic spinal ganglion (with-axons-in Posterior root of left eighth thoracic nerve Posterior root of left eleventh thoracic nerve Posterior root of left ninth thoracic nerve Posterior root of left seventh thoracic nerve Posterior root of left tenth thoracic nerve) (with-axon-leading-to-sensory-subcellular-element-in Left greater splanchnic nerve Left lesser splanchnic nerve) (with-axon-presynaptic-element-in dorsal grey horn of left T10 dorsal grey horn of left T11 dorsal grey horn of left T7 dorsal grey horn of left T8 dorsal grey horn of left T9) (with-axon-sensory-subcellular-element-in body of stomach myenteric nerve plexus ganglion of stomach pyloric antrum stomach fundus epithelium stomach smooth muscle circular layer stomach smooth muscle outer longitudinal layer) Left (implies Rattus norvegicus projection sensory) neuron" ;
+    ilxtr:genLabel "eighth thoracic dorsal root ganglion eleventh thoracic dorsal root ganglion ninth thoracic dorsal root ganglion seventh thoracic dorsal root ganglion tenth thoracic dorsal root ganglion (with-axons-in Posterior root of eighth thoracic nerve Posterior root of eleventh thoracic nerve Posterior root of ninth thoracic nerve Posterior root of seventh thoracic nerve Posterior root of tenth thoracic nerve) (with-axon-leading-to-sensory-subcellular-element-in greater splanchnic nerve lesser splanchnic nerve) (with-axon-presynaptic-element-in dorsal grey horn of T10 dorsal grey horn of T11 dorsal grey horn of T7 dorsal grey horn of T8 dorsal grey horn of T9) (with-axon-sensory-subcellular-element-in body of stomach myenteric nerve plexus ganglion of stomach pyloric antrum stomach fundus epithelium stomach smooth muscle circular layer stomach smooth muscle outer longitudinal layer) (implies Rattus norvegicus projection sensory) neuron" ;
     ilxtr:literatureCitation <https://doi.org/10.1038/s41598-023-43120-y>,
         <https://doi.org/10.26275/rmcz-jfoq> ;
     ilxtr:neuronPartialOrder (
             "blank"
             (
-                ILX:0785729
+                UBERON:0002850
                 (
-                    ILX:0784588
+                    ILX:0784605
                     (
-                        ILX:0795032 )
+                        ILX:0795023 )
                     (
-                        ILX:0795033 )
+                        ILX:0795024 )
                     (
-                        ILX:0795034 )
+                        ILX:0795025 )
                     (
-                        ILX:0795035 )
+                        ILX:0795026 )
                     (
-                        ILX:0796498 ) )
+                        ILX:0795027 ) )
                 (
-                    ILX:0784992
+                    ILX:0789741
                     (
-                        ILX:0795032 )
+                        ILX:0795023 )
                     (
-                        ILX:0795033 )
+                        ILX:0795024 )
                     (
-                        ILX:0795034 )
+                        ILX:0795025 )
                     (
-                        ILX:0795035 )
+                        ILX:0795026 )
                     (
-                        ILX:0796498 ) )
+                        ILX:0795027 ) )
                 (
-                    ILX:0785488
+                    ILX:0789892
                     (
-                        ILX:0795032 )
+                        ILX:0795023 )
                     (
-                        ILX:0795033 )
+                        ILX:0795024 )
                     (
-                        ILX:0795034 )
+                        ILX:0795025 )
                     (
-                        ILX:0795035 )
+                        ILX:0795026 )
                     (
-                        ILX:0796498 ) )
+                        ILX:0795027 ) )
                 (
-                    ILX:0788023
+                    ILX:0790338
                     (
-                        ILX:0795032 )
+                        ILX:0795023 )
                     (
-                        ILX:0795033 )
+                        ILX:0795024 )
                     (
-                        ILX:0795034 )
+                        ILX:0795025 )
                     (
-                        ILX:0795035 )
+                        ILX:0795026 )
                     (
-                        ILX:0796498 ) )
+                        ILX:0795027 ) )
                 (
-                    ILX:0789839
+                    ILX:0792624
                     (
-                        ILX:0795032 )
+                        ILX:0795023 )
                     (
-                        ILX:0795033 )
+                        ILX:0795024 )
                     (
-                        ILX:0795034 )
+                        ILX:0795025 )
                     (
-                        ILX:0795035 )
+                        ILX:0795026 )
                     (
-                        ILX:0796498 ) )
+                        ILX:0795027 ) )
                 (
-                    ILX:0796950
+                    UBERON:0018680
                     (
                         ILX:0795344 )
                     (
@@ -3255,7 +3348,7 @@ portal:2 a owl:Class ;
                     (
                         UBERON:0008863 ) )
                 (
-                    ILX:0796952
+                    UBERON:0018681
                     (
                         ILX:0795344 )
                     (
@@ -3269,69 +3362,69 @@ portal:2 a owl:Class ;
                     (
                         UBERON:0008863 ) ) )
             (
-                ILX:0785878
+                UBERON:0002851
                 (
-                    ILX:0784588 )
+                    ILX:0784605 )
                 (
-                    ILX:0784992 )
+                    ILX:0789741 )
                 (
-                    ILX:0785488 )
+                    ILX:0789892 )
                 (
-                    ILX:0788023 )
+                    ILX:0790338 )
                 (
-                    ILX:0789839 )
+                    ILX:0792624 )
                 (
-                    ILX:0796950 )
+                    UBERON:0018680 )
                 (
-                    ILX:0796952 ) )
+                    UBERON:0018681 ) )
             (
-                ILX:0790494
+                UBERON:0002852
                 (
-                    ILX:0784588 )
+                    ILX:0784605 )
                 (
-                    ILX:0784992 )
+                    ILX:0789741 )
                 (
-                    ILX:0785488 )
+                    ILX:0789892 )
                 (
-                    ILX:0788023 )
+                    ILX:0790338 )
                 (
-                    ILX:0789839 )
+                    ILX:0792624 )
                 (
-                    ILX:0796950 )
+                    UBERON:0018680 )
                 (
-                    ILX:0796952 ) )
+                    UBERON:0018681 ) )
             (
-                ILX:0792057
+                UBERON:0002853
                 (
-                    ILX:0784588 )
+                    ILX:0784605 )
                 (
-                    ILX:0784992 )
+                    ILX:0789741 )
                 (
-                    ILX:0785488 )
+                    ILX:0789892 )
                 (
-                    ILX:0788023 )
+                    ILX:0790338 )
                 (
-                    ILX:0789839 )
+                    ILX:0792624 )
                 (
-                    ILX:0796950 )
+                    UBERON:0018680 )
                 (
-                    ILX:0796952 ) )
+                    UBERON:0018681 ) )
             (
-                ILX:0792508
+                UBERON:0002854
                 (
-                    ILX:0784588 )
+                    ILX:0784605 )
                 (
-                    ILX:0784992 )
+                    ILX:0789741 )
                 (
-                    ILX:0785488 )
+                    ILX:0789892 )
                 (
-                    ILX:0788023 )
+                    ILX:0790338 )
                 (
-                    ILX:0789839 )
+                    ILX:0792624 )
                 (
-                    ILX:0796950 )
+                    UBERON:0018680 )
                 (
-                    ILX:0796952 ) ) ) .
+                    UBERON:0018681 ) ) ) .
 
 portal:3 a owl:Class ;
     owl:equivalentClass [ a owl:Class ;
@@ -3474,42 +3567,42 @@ portal:5 a owl:Class ;
                         owl:onProperty ilxtr:hasAxonLocatedIn ;
                         owl:someValuesFrom [ a owl:Restriction ;
                                 owl:onProperty partOf: ;
-                                owl:someValuesFrom ILX:0784952 ] ]
+                                owl:someValuesFrom ILX:0785632 ] ]
                     [ a owl:Restriction ;
                         owl:onProperty ilxtr:hasAxonLocatedIn ;
                         owl:someValuesFrom [ a owl:Restriction ;
                                 owl:onProperty partOf: ;
-                                owl:someValuesFrom ILX:0788815 ] ]
+                                owl:someValuesFrom ILX:0787870 ] ]
                     [ a owl:Restriction ;
                         owl:onProperty ilxtr:hasAxonLocatedIn ;
                         owl:someValuesFrom [ a owl:Restriction ;
                                 owl:onProperty partOf: ;
-                                owl:someValuesFrom ILX:0790352 ] ]
+                                owl:someValuesFrom ILX:0789246 ] ]
                     [ a owl:Restriction ;
                         owl:onProperty ilxtr:hasAxonLocatedIn ;
                         owl:someValuesFrom [ a owl:Restriction ;
                                 owl:onProperty partOf: ;
-                                owl:someValuesFrom ILX:0792093 ] ]
+                                owl:someValuesFrom ILX:0791802 ] ]
                     [ a owl:Restriction ;
                         owl:onProperty ilxtr:hasAxonPresynapticElementIn ;
                         owl:someValuesFrom [ a owl:Restriction ;
                                 owl:onProperty partOf: ;
-                                owl:someValuesFrom ILX:0797431 ] ]
+                                owl:someValuesFrom ILX:0797549 ] ]
                     [ a owl:Restriction ;
                         owl:onProperty ilxtr:hasAxonPresynapticElementIn ;
                         owl:someValuesFrom [ a owl:Restriction ;
                                 owl:onProperty partOf: ;
-                                owl:someValuesFrom ILX:0797432 ] ]
+                                owl:someValuesFrom ILX:0797550 ] ]
                     [ a owl:Restriction ;
                         owl:onProperty ilxtr:hasAxonPresynapticElementIn ;
                         owl:someValuesFrom [ a owl:Restriction ;
                                 owl:onProperty partOf: ;
-                                owl:someValuesFrom ILX:0797433 ] ]
+                                owl:someValuesFrom ILX:0797551 ] ]
                     [ a owl:Restriction ;
                         owl:onProperty ilxtr:hasAxonPresynapticElementIn ;
                         owl:someValuesFrom [ a owl:Restriction ;
                                 owl:onProperty partOf: ;
-                                owl:someValuesFrom ILX:0797434 ] ]
+                                owl:someValuesFrom ILX:0797552 ] ]
                     [ a owl:Restriction ;
                         owl:onProperty ilxtr:hasAxonSensorySubcellularElementIn ;
                         owl:someValuesFrom [ a owl:Restriction ;
@@ -3525,6 +3618,16 @@ portal:5 a owl:Class ;
                         owl:someValuesFrom [ a owl:Restriction ;
                                 owl:onProperty partOf: ;
                                 owl:someValuesFrom UBERON:0002079 ] ]
+                    [ a owl:Restriction ;
+                        owl:onProperty ilxtr:hasAxonSensorySubcellularElementIn ;
+                        owl:someValuesFrom [ a owl:Restriction ;
+                                owl:onProperty partOf: ;
+                                owl:someValuesFrom UBERON:0002348 ] ]
+                    [ a owl:Restriction ;
+                        owl:onProperty ilxtr:hasAxonSensorySubcellularElementIn ;
+                        owl:someValuesFrom [ a owl:Restriction ;
+                                owl:onProperty partOf: ;
+                                owl:someValuesFrom UBERON:0002349 ] ]
                     [ a owl:Restriction ;
                         owl:onProperty ilxtr:hasAxonSensorySubcellularElementIn ;
                         owl:someValuesFrom [ a owl:Restriction ;
@@ -3547,27 +3650,24 @@ portal:5 a owl:Class ;
                         owl:onProperty ilxtr:hasSomaLocatedIn ;
                         owl:someValuesFrom [ a owl:Restriction ;
                                 owl:onProperty partOf: ;
-                                owl:someValuesFrom ILX:0784660 ] ]
+                                owl:someValuesFrom UBERON:0002844 ] ]
                     [ a owl:Restriction ;
                         owl:onProperty ilxtr:hasSomaLocatedIn ;
                         owl:someValuesFrom [ a owl:Restriction ;
                                 owl:onProperty partOf: ;
-                                owl:someValuesFrom ILX:0785251 ] ]
+                                owl:someValuesFrom UBERON:0002845 ] ]
                     [ a owl:Restriction ;
                         owl:onProperty ilxtr:hasSomaLocatedIn ;
                         owl:someValuesFrom [ a owl:Restriction ;
                                 owl:onProperty partOf: ;
-                                owl:someValuesFrom ILX:0785420 ] ]
+                                owl:someValuesFrom UBERON:0002846 ] ]
                     [ a owl:Restriction ;
                         owl:onProperty ilxtr:hasSomaLocatedIn ;
                         owl:someValuesFrom [ a owl:Restriction ;
                                 owl:onProperty partOf: ;
-                                owl:someValuesFrom ILX:0791100 ] ]
-                    [ a owl:Restriction ;
-                        owl:onProperty ilxtr:hasSomaPhenotype ;
-                        owl:someValuesFrom PATO:0000366 ] ) ] ;
+                                owl:someValuesFrom UBERON:0002847 ] ] ) ] ;
     rdfs:label "neuron type portal 5" ;
-    skos:prefLabel "left C8-T3 dorsal root ganglion with axon sensory terminal in epicardium OR myocardium OR intrinsic cardiac ganglia of the epicardium OR adipose tissue of the epicardium via nerve plexus along the left precaval vein with axon terminal in the grey horn of left C8-T3 spinal cord via left C8-T3 dorsal roots of spinal cord" ;
+    skos:prefLabel "C8-T3 dorsal root ganglion with axon sensory terminal in epicardium OR left cardiac atrium OR right cardiac atrium OR myocardium OR intrinsic cardiac ganglia of the epicardium OR adipose tissue of the epicardium via nerve plexus along the precaval vein with axon terminal in the grey horn of C8-T3 spinal cord via C8-T3 dorsal roots of spinal cord" ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:onProperty ilxtr:hasCircuitRolePhenotype ;
             owl:someValuesFrom ilxtr:ProjectionPhenotype ],
@@ -3580,53 +3680,53 @@ portal:5 a owl:Class ;
     ilxcr:hasComposerURI <https://composer.scicrunch.io/statement/522> ;
     ilxtr:curatorNote "We spoke directly with the corresponding author of the study used as the source Dr. Zixi Cheng to confirm the distillation of knowledge. He mentioned there is a spatial distribution of DRG labeled cells and that in the paper they mention the epicenter." ;
     ilxtr:expertConsultant <https://orcid.org/0000-0002-7941-8527> ;
-    ilxtr:genLabel "Left eighth cervical spinal ganglion Left first thoracic spinal ganglion Left second thoracic spinal ganglion Left third thoracic spinal ganglion (with-axons-in Posterior root of left eighth cervical nerve Posterior root of left first thoracic nerve Posterior root of left second thoracic nerve Posterior root of left third thoracic nerve) (with-axon-leading-to-sensory-subcellular-element-in nerve plexus along the left precaval vein) (with-axon-presynaptic-element-in dorsal grey horn of left C8 dorsal grey horn of left T1 dorsal grey horn of left T2 dorsal grey horn of left T3) (with-axon-sensory-subcellular-element-in Atrial intrinsic cardiac ganglion cardiac muscle of left atrium cardiac muscle of right atrium epicardial fat left cardiac atrium right cardiac atrium) Left (projecting bilateral) (implies Rattus norvegicus projection sensory) neuron" ;
+    ilxtr:genLabel "eighth cervical dorsal root ganglion first thoracic dorsal root ganglion second thoracic dorsal root ganglion third thoracic dorsal root ganglion (with-axons-in Posterior root of eighth cervical nerve Posterior root of first thoracic nerve Posterior root of second thoracic nerve Posterior root of third thoracic nerve) (with-axon-leading-to-sensory-subcellular-element-in nerve plexus along the left precaval vein) (with-axon-presynaptic-element-in dorsal grey horn of C8 dorsal grey horn of T1 dorsal grey horn of T2 dorsal grey horn of T3) (with-axon-sensory-subcellular-element-in Atrial intrinsic cardiac ganglion cardiac muscle of left atrium cardiac muscle of right atrium epicardial fat epicardium left cardiac atrium myocardium right cardiac atrium) (projecting bilateral) (implies Rattus norvegicus projection sensory) neuron" ;
     ilxtr:literatureCitation <https://doi.org/10.1002/cne.25681>,
         <https://doi.org/10.26275/jjd7-yomj> ;
     ilxtr:neuronPartialOrder (
             "blank"
             (
-                ILX:0784660
+                UBERON:0002844
                 (
-                    ILX:0784952
+                    ILX:0785632
                     (
-                        ILX:0797431 )
+                        ILX:0797549 )
                     (
-                        ILX:0797432 )
+                        ILX:0797550 )
                     (
-                        ILX:0797433 )
+                        ILX:0797551 )
                     (
-                        ILX:0797434 ) )
+                        ILX:0797552 ) )
                 (
-                    ILX:0788815
+                    ILX:0787870
                     (
-                        ILX:0797431 )
+                        ILX:0797549 )
                     (
-                        ILX:0797432 )
+                        ILX:0797550 )
                     (
-                        ILX:0797433 )
+                        ILX:0797551 )
                     (
-                        ILX:0797434 ) )
+                        ILX:0797552 ) )
                 (
-                    ILX:0790352
+                    ILX:0789246
                     (
-                        ILX:0797431 )
+                        ILX:0797549 )
                     (
-                        ILX:0797432 )
+                        ILX:0797550 )
                     (
-                        ILX:0797433 )
+                        ILX:0797551 )
                     (
-                        ILX:0797434 ) )
+                        ILX:0797552 ) )
                 (
-                    ILX:0792093
+                    ILX:0791802
                     (
-                        ILX:0797431 )
+                        ILX:0797549 )
                     (
-                        ILX:0797432 )
+                        ILX:0797550 )
                     (
-                        ILX:0797433 )
+                        ILX:0797551 )
                     (
-                        ILX:0797434 ) )
+                        ILX:0797552 ) )
                 (
                     ILX:0797430
                     (
@@ -3636,46 +3736,207 @@ portal:5 a owl:Class ;
                     (
                         UBERON:0002079 )
                     (
+                        UBERON:0002348 )
+                    (
+                        UBERON:0002349 )
+                    (
                         UBERON:0003379 )
                     (
                         UBERON:0003380 )
                     (
                         UBERON:0015129 ) ) )
             (
-                ILX:0785251
+                UBERON:0002845
                 (
-                    ILX:0784952 )
+                    ILX:0785632 )
                 (
-                    ILX:0788815 )
+                    ILX:0787870 )
                 (
-                    ILX:0790352 )
+                    ILX:0789246 )
                 (
-                    ILX:0792093 )
-                (
-                    ILX:0797430 ) )
-            (
-                ILX:0785420
-                (
-                    ILX:0784952 )
-                (
-                    ILX:0788815 )
-                (
-                    ILX:0790352 )
-                (
-                    ILX:0792093 )
+                    ILX:0791802 )
                 (
                     ILX:0797430 ) )
             (
-                ILX:0791100
+                UBERON:0002846
                 (
-                    ILX:0784952 )
+                    ILX:0785632 )
                 (
-                    ILX:0788815 )
+                    ILX:0787870 )
                 (
-                    ILX:0790352 )
+                    ILX:0789246 )
                 (
-                    ILX:0792093 )
+                    ILX:0791802 )
+                (
+                    ILX:0797430 ) )
+            (
+                UBERON:0002847
+                (
+                    ILX:0785632 )
+                (
+                    ILX:0787870 )
+                (
+                    ILX:0789246 )
+                (
+                    ILX:0791802 )
                 (
                     ILX:0797430 ) ) ) .
+
+portal:6 a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf (
+                    ilxtr:NeuronComposer
+                    [ a owl:Restriction ;
+                        owl:onProperty ilxtr:hasAxonLeadingToSensorySubcellularElementIn ;
+                        owl:someValuesFrom [ a owl:Restriction ;
+                                owl:onProperty partOf: ;
+                                owl:someValuesFrom ILX:0797430 ] ]
+                    [ a owl:Restriction ;
+                        owl:onProperty ilxtr:hasAxonLocatedIn ;
+                        owl:someValuesFrom [ a owl:Restriction ;
+                                owl:onProperty partOf: ;
+                                owl:someValuesFrom UBERON:0002348 ] ]
+                    [ a owl:Restriction ;
+                        owl:onProperty ilxtr:hasAxonPresynapticElementIn ;
+                        owl:someValuesFrom [ a owl:Restriction ;
+                                owl:onProperty partOf: ;
+                                owl:someValuesFrom UBERON:0001082 ] ]
+                    [ a owl:Restriction ;
+                        owl:onProperty ilxtr:hasAxonPresynapticElementIn ;
+                        owl:someValuesFrom [ a owl:Restriction ;
+                                owl:onProperty partOf: ;
+                                owl:someValuesFrom UBERON:0006566 ] ]
+                    [ a owl:Restriction ;
+                        owl:onProperty ilxtr:hasAxonPresynapticElementIn ;
+                        owl:someValuesFrom [ a owl:Restriction ;
+                                owl:onProperty partOf: ;
+                                owl:someValuesFrom UBERON:0006567 ] ]
+                    [ a owl:Restriction ;
+                        owl:onProperty ilxtr:hasAxonPresynapticElementIn ;
+                        owl:someValuesFrom [ a owl:Restriction ;
+                                owl:onProperty partOf: ;
+                                owl:someValuesFrom UBERON:0015129 ] ]
+                    [ a owl:Restriction ;
+                        owl:onProperty ilxtr:hasProjectionLaterality ;
+                        owl:someValuesFrom PATO:0000618 ]
+                    [ a owl:Restriction ;
+                        owl:onProperty ilxtr:hasSomaLocatedIn ;
+                        owl:someValuesFrom [ a owl:Restriction ;
+                                owl:onProperty partOf: ;
+                                owl:someValuesFrom UBERON:0002844 ] ]
+                    [ a owl:Restriction ;
+                        owl:onProperty ilxtr:hasSomaLocatedIn ;
+                        owl:someValuesFrom [ a owl:Restriction ;
+                                owl:onProperty partOf: ;
+                                owl:someValuesFrom UBERON:0002845 ] ]
+                    [ a owl:Restriction ;
+                        owl:onProperty ilxtr:hasSomaLocatedIn ;
+                        owl:someValuesFrom [ a owl:Restriction ;
+                                owl:onProperty partOf: ;
+                                owl:someValuesFrom UBERON:0002846 ] ]
+                    [ a owl:Restriction ;
+                        owl:onProperty ilxtr:hasSomaLocatedIn ;
+                        owl:someValuesFrom [ a owl:Restriction ;
+                                owl:onProperty partOf: ;
+                                owl:someValuesFrom UBERON:0002847 ] ] ) ] ;
+    rdfs:label "neuron type portal 6" ;
+    skos:prefLabel "C8-T3 dorsal root ganglion with axon sensory terminal in epicardium OR myocardium OR adipose tissue of the epicardium of left and right ventricles via nerve plexus along the left precaval vein with axon terminal in the grey horn of C8-T3 spinal cord via C8-T3 dorsal roots of spinal cord" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty ilxtr:hasCircuitRolePhenotype ;
+            owl:someValuesFrom ilxtr:ProjectionPhenotype ],
+        [ a owl:Restriction ;
+            owl:onProperty ilxtr:hasCircuitRolePhenotype ;
+            owl:someValuesFrom ilxtr:SensoryPhenotype ],
+        [ a owl:Restriction ;
+            owl:onProperty ilxtr:hasInstanceInTaxon ;
+            owl:someValuesFrom NCBITaxon:10116 ] ;
+    ilxcr:hasComposerURI <https://composer.scicrunch.io/statement/585> ;
+    ilxtr:expertConsultant <https://orcid.org/0000-0002-2093-2396>,
+        <https://orcid.org/0000-0002-7941-8527> ;
+    ilxtr:genLabel "eighth cervical dorsal root ganglion first thoracic dorsal root ganglion second thoracic dorsal root ganglion third thoracic dorsal root ganglion (with-axon-in epicardium) (with-axon-leading-to-sensory-subcellular-element-in nerve plexus along the left precaval vein) (with-axon-presynaptic-element-in epicardial fat epicardium of ventricle left ventricle myocardium right ventricle myocardium) (projecting bilateral) (implies Rattus norvegicus projection sensory) neuron" ;
+    ilxtr:literatureCitation <https://doi.org/10.1016/j.autneu.2026.103493> ;
+    ilxtr:neuronPartialOrder (
+            "blank"
+            (
+                UBERON:0002844
+                (
+                    ILX:0797430
+                    (
+                        UBERON:0002348
+                        (
+                            UBERON:0001082 )
+                        (
+                            UBERON:0006566 )
+                        (
+                            UBERON:0006567 )
+                        (
+                            UBERON:0015129 ) ) ) )
+            (
+                UBERON:0002845
+                (
+                    ILX:0797430 ) )
+            (
+                UBERON:0002846
+                (
+                    ILX:0797430 ) )
+            (
+                UBERON:0002847
+                (
+                    ILX:0797430 ) ) ) .
+
+portal:7 a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf (
+                    ilxtr:NeuronComposer
+                    [ a owl:Restriction ;
+                        owl:onProperty ilxtr:hasAxonLocatedIn ;
+                        owl:someValuesFrom [ a owl:Restriction ;
+                                owl:onProperty partOf: ;
+                                owl:someValuesFrom UBERON:0000375 ] ]
+                    [ a owl:Restriction ;
+                        owl:onProperty ilxtr:hasAxonLocatedIn ;
+                        owl:someValuesFrom [ a owl:Restriction ;
+                                owl:onProperty partOf: ;
+                                owl:someValuesFrom UBERON:0018405 ] ]
+                    [ a owl:Restriction ;
+                        owl:onProperty ilxtr:hasAxonPresynapticElementIn ;
+                        owl:someValuesFrom [ a owl:Restriction ;
+                                owl:onProperty partOf: ;
+                                owl:someValuesFrom UBERON:0001751 ] ]
+                    [ a owl:Restriction ;
+                        owl:onProperty ilxtr:hasAxonPresynapticElementIn ;
+                        owl:someValuesFrom [ a owl:Restriction ;
+                                owl:onProperty partOf: ;
+                                owl:someValuesFrom UBERON:0001754 ] ]
+                    [ a owl:Restriction ;
+                        owl:onProperty ilxtr:hasSomaLocatedIn ;
+                        owl:someValuesFrom [ a owl:Restriction ;
+                                owl:onProperty partOf: ;
+                                owl:someValuesFrom UBERON:0001675 ] ] ) ] ;
+    rdfs:label "neuron type portal 7" ;
+    skos:prefLabel "trigeminal ganglion to inner dentin and tooth pulp via mandibular nerve via inferior aveolar nerve" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty ilxtr:hasCircuitRolePhenotype ;
+            owl:someValuesFrom ilxtr:ProjectionPhenotype ],
+        [ a owl:Restriction ;
+            owl:onProperty ilxtr:hasCircuitRolePhenotype ;
+            owl:someValuesFrom ilxtr:SensoryPhenotype ],
+        [ a owl:Restriction ;
+            owl:onProperty ilxtr:hasInstanceInTaxon ;
+            owl:someValuesFrom NCBITaxon:10090 ] ;
+    ilxcr:hasComposerURI <https://composer.scicrunch.io/statement/587> ;
+    ilxtr:curatorNote "Specifically mentions the dental and inner dentin of the mandibular molar teeth (M1 and M2)." ;
+    ilxtr:genLabel "trigeminal ganglion (with-axons-in inferior alveolar nerve mandibular nerve) (with-axon-presynaptic-element-in dental pulp dentine) (implies Mus musculus projection sensory) neuron" ;
+    ilxtr:literatureCitation <https://doi.org/10.1016/j.celrep.2025.116017> ;
+    ilxtr:neuronPartialOrder (
+            UBERON:0001675
+            (
+                UBERON:0000375
+                (
+                    UBERON:0018405
+                    (
+                        UBERON:0001751 )
+                    (
+                        UBERON:0001754 ) ) ) ) .
 
 ### Serialized using the ttlser deterministic serializer v1.2.3
